@@ -19,15 +19,20 @@ def adicionar_livro():
     
     
 def remover_livro():
-
     id_livro = input("Digite o ID do livro: ")
 
-    sql = "DELETE FROM tbl_livros WHERE id_livro = %s"
+    cursor.execute("SELECT * FROM tbl_livros WHERE id_livro = %s", (id_livro,))
+    livro = cursor.fetchone()
 
-    cursor.execute(sql, (id_livro,))
+    if not livro:
+        print("Livro não encontrado!")
+        return
+
+    cursor.execute("DELETE FROM tbl_emprestimos WHERE id_livro = %s", (id_livro,))
+
+    cursor.execute("DELETE FROM tbl_livros WHERE id_livro = %s", (id_livro,))
 
     conexao.commit()
-
     print("Livro removido com sucesso!")
     
     

@@ -18,15 +18,20 @@ def adicionar_usuario():
 
 
 def remover_usuario():
-
     id_usuario = input("Digite o ID do usuário: ")
 
-    sql = "DELETE FROM tbl_usuarios WHERE id_usuario = %s"
+    cursor.execute("SELECT * FROM tbl_usuarios WHERE id_usuario = %s", (id_usuario,))
+    usuario = cursor.fetchone()
 
-    cursor.execute(sql, (id_usuario,))
+    if not usuario:
+        print("Usuário não encontrado!")
+        return
 
+    cursor.execute("DELETE FROM tbl_emprestimos WHERE id_usuario = %s", (id_usuario,))
+
+    cursor.execute("DELETE FROM tbl_usuarios WHERE id_usuario = %s", (id_usuario,))
+    
     conexao.commit()
-
     print("Usuário removido com sucesso!")
     
     
